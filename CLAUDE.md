@@ -9,20 +9,20 @@ Personal portfolio for Raed Atoui, live at [raedatoui.com](https://raedatoui.com
 ## Commands
 
 ```bash
-npm run dev        # next dev
-npm run build      # next build
-npm run lint       # biome lint
-npm run format     # biome format --write
-npm run check      # biome check --write  (lint + format + organize imports)
+pnpm dev      # next dev
+pnpm build    # next build
+pnpm lint     # biome lint
+pnpm format   # biome format --write
+pnpm check    # biome check --write  (lint + format + organize imports)
 ```
 
 There is no test framework in this repo.
 
 Deploy is manual: build, then `firebase deploy --only hosting` (project `api-project-992432653598`, `public: "out"`, `cleanUrls: true`, no trailing slash).
 
-## Build config caveat
+## Build config
 
-There is currently **no `next.config.*` file** — `next.config.js` was deleted in commit `5e5132b`. But `firebase.json` serves `out/`, and the last build recorded in `.next/required-server-files.json` ran with `output: 'export'`. A plain `next build` today will not emit `out/`. Before building for deploy, confirm with the user how the static export is meant to be configured rather than guessing.
+`next.config.ts` sets `output: 'export'` (so `pnpm build` emits `out/` for Firebase) and `images: { unoptimized: true }` (required for `next/image` under static export). `allowedDevOrigins` whitelists the Mac's LAN IP so the dev server's HMR works when opened via the Network URL instead of `localhost`.
 
 ## Environment
 
