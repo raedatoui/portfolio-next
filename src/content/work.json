@@ -185,7 +185,7 @@
                     {
                         "image": "/assets/images/projects/minair/light-poster.jpg",
                         "type": "video",
-                        "asset": "https://storage.googleapis.com/www.minair.me/videos/minair-seminair.mp4",
+                        "asset": "https://cdn.typedefinc.com/minair/videos/minair-seminair.mp4",
                         "width": 1280,
                         "height": 720
                     }
