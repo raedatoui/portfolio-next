@@ -34,3 +34,6 @@ next-env.d.ts
 .firebase/
 .idea/
 public/assets
+
+# pnpm stack:test
+/test-results/

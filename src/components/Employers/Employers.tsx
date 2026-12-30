@@ -22,7 +22,7 @@ export default function Employers({ data }: EmployersProps) {
                         <h3 className="text-2xl font-medium mb-6 pb-1.5x">{section.title}</h3>
 
                         <div className="grid grid-cols-2 justify-items-center gap-x-8 gap-y-8 md:flex md:flex-wrap md:justify-start md:gap-x-10 md:gap-y-12 items-start">
-                            {section.experience.map((item, idx) => {
+                            {section.experience.map((item) => {
                                 voiceCounter++;
                                 const content = (
                                     <div className="w-40 flex flex-col items-center group">
@@ -41,7 +41,7 @@ export default function Employers({ data }: EmployersProps) {
                                 );
 
                                 return (
-                                    <div key={`${section.section}-${idx}`}>
+                                    <div key={`${section.section}-${item.name}`}>
                                         {item.link ? (
                                             <a href={item.link} target="_blank" rel="noreferrer" className="block">
                                                 {content}

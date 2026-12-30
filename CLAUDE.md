@@ -12,11 +12,13 @@ Personal portfolio for Raed Atoui, live at [raedatoui.com](https://raedatoui.com
 pnpm dev      # next dev
 pnpm build    # next build
 pnpm lint     # biome lint
+pnpm verify   # lint, types and unit tests
+pnpm stack:test  # browser tests against the real build, in Docker (needs ~/play/typedef-codes)
 pnpm format   # biome format --write
 pnpm check    # biome check --write  (lint + format + organize imports)
 ```
 
-There is no test framework in this repo.
+Tests are minimal on purpose: Vitest in `test/` (`pnpm test`), Playwright in `e2e/`.
 
 Deploy is manual: build, then `firebase deploy --only hosting` (project `api-project-992432653598`, `public: "out"`, `cleanUrls: true`, no trailing slash).
 

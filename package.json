@@ -8,7 +8,11 @@
         "start": "next start",
         "lint": "biome lint",
         "format": "biome format --write",
-        "check": "biome check --write"
+        "check": "biome check --write",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "verify": "pnpm lint && pnpm typecheck && pnpm test",
+        "stack:test": "bash ~/play/typedef-codes/docker/site/test.sh"
     },
     "dependencies": {
         "next": "^16.5.3",
@@ -19,14 +23,17 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.0.0",
+        "@playwright/test": "1.66.1",
         "@tailwindcss/postcss": "^4.1.17",
         "@types/node": "^26.6.6",
         "@types/react": "^19.2.5",
         "@types/react-dom": "^19.2.3",
         "autoprefixer": "^10.4.22",
+        "jsdom": "31.3.0",
         "postcss": "^8.5.6",
         "tailwindcss": "^4.1.17",
-        "typescript": "^7.0.2"
+        "typescript": "^7.0.2",
+        "vitest": "5.1.2"
     },
     "engines": {
         "node": ">=26"
